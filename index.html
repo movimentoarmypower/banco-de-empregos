@@ -1,126 +1,98 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portal Banco de Empregos MAP</title>
-<meta name="description" content="Portal Banco de Empregos MAP — conectando pessoas a novas oportunidades.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--r0:#1c0830;--r1:#2a0d45;--r2:#4b1670;--r3:#5b2c83;--mg:#c2185b;--lj:#f7941d;--ou:#ffb43a;--tx:#f6effc}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Montserrat,system-ui,sans-serif;background:var(--r0);color:var(--tx);line-height:1.6}
-a{color:inherit}
-header.top{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 6vw;background:rgba(28,8,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo b{font-size:30px;font-weight:800;letter-spacing:-2px;background:linear-gradient(90deg,#8e44d6,var(--mg),var(--lj));-webkit-background-clip:text;background-clip:text;color:transparent}
-.logo span{font-size:12px;line-height:1.15;font-weight:600}
-.logo span i{font-style:normal;color:var(--ou)}
-nav a{font-size:13px;font-weight:600;text-decoration:none;margin-left:18px;opacity:.85}
-nav a:hover{opacity:1;color:var(--ou)}
-.hero{padding:90px 6vw 80px;text-align:center;background:radial-gradient(circle at 80% 20%,rgba(247,148,29,.35),transparent 45%),radial-gradient(circle at 10% 90%,rgba(194,24,91,.35),transparent 50%),linear-gradient(135deg,var(--r1),var(--r2))}
-.hero small{letter-spacing:.5em;font-size:13px;font-weight:600}
-.hero h1{font-size:clamp(38px,7vw,76px);font-weight:800;line-height:1.05;margin:14px 0}
-.hero h1 em{font-style:normal;color:var(--lj)}
-.hero p{font-size:clamp(15px,2vw,19px);letter-spacing:.12em;text-transform:uppercase;max-width:760px;margin:0 auto}
-.eixos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:34px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
-.eixos span{border-bottom:2px solid var(--lj);padding-bottom:4px}
-.lema{margin-top:18px;font-size:12px;letter-spacing:.3em;color:var(--ou)}
-section{padding:64px 6vw}
-.faixa{background:linear-gradient(90deg,var(--r3),#7a3a7a 60%,#b4641f)}
-.escura{background:var(--r1)}
-.caixa{max-width:860px;margin:0 auto;text-align:center}
-h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;margin-bottom:12px}
-h2 .n{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--lj);color:var(--r0);font-size:20px;margin-right:10px;vertical-align:middle}
-.caixa>p{font-size:17px;opacity:.92}
-.bt{display:inline-block;margin-top:26px;padding:14px 34px;border:2px solid #fff;border-radius:6px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;font-size:14px;transition:.2s}
-.bt:hover{background:#fff;color:var(--r1)}
-.bt.cheio{background:var(--lj);border-color:var(--lj);color:var(--r0)}
-.bt.cheio:hover{background:var(--ou);border-color:var(--ou)}
-.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;max-width:1100px;margin:36px auto 0}
-.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:26px 22px;text-align:left;display:flex;flex-direction:column;text-decoration:none;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:var(--lj);background:rgba(247,148,29,.08)}
-.card .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ou);font-weight:700}
-.card h3{font-size:21px;margin:8px 0}
-.card p{font-size:14px;opacity:.88;flex:1}
-.card .ir{margin-top:16px;font-weight:700;font-size:13px;color:var(--lj)}
-.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;max-width:1000px;margin:30px auto 0;text-align:left}
-.passos div{padding:16px;border-left:3px solid var(--lj);background:rgba(0,0,0,.15);border-radius:0 8px 8px 0;font-size:14px}
-.passos b{display:block;color:var(--ou)}
-footer{padding:34px 6vw;text-align:center;font-size:13px;background:linear-gradient(90deg,var(--r0),var(--r2) 60%,#8a3d1a);opacity:.95}
-footer p+p{margin-top:6px}
-@media(max-width:720px){nav{display:none}.hero{padding:64px 6vw}}
-</style>
-</head>
-<body>
-<header class="top">
-  <a class="logo" href="#inicio"><b>be</b><span>banco de empregos<br><i>MAP</i></span></a>
-  <nav><a href="#diagnostico">Diagnóstico</a><a href="#preparacao">Preparação</a><a href="#area">Área Exclusiva</a><a href="#comunidade">Comunidade</a></nav>
-</header>
-
-<div class="hero" id="inicio">
-  <small>PORTAL</small>
-  <h1>Banco de Empregos <em>MAP</em></h1>
-  <p>Conectando pessoas a novas oportunidades.<br>Construindo futuros com mais possibilidades.</p>
-  <div class="eixos"><span>Orientação</span><span>Preparação</span><span>Oportunidades</span><span>Conquistas</span></div>
-  <div class="lema">TRABALHO · RENDA · AUTONOMIA</div>
-</div>
-
-<section class="faixa" id="diagnostico">
-  <div class="caixa">
-    <h2><span class="n">1</span>Comece por aqui</h2>
-    <p>Faça primeiro o seu diagnóstico profissional. Em poucos minutos você descobrirá qual é o caminho mais indicado dentro do Banco de Empregos MAP.</p>
-    <a class="bt cheio" href="https://claude.ai/public/artifacts/5b94ecda-0c3f-4831-98e5-7df3e05d41b5" target="_blank" rel="noopener">Faça seu diagnóstico</a>
-  </div>
-</section>
-
-<section class="escura">
-  <div class="caixa">
-    <h2><span class="n">2</span>Enviar seu diagnóstico</h2>
-    <p>Já terminou o diagnóstico? Agora envie o resultado para o Banco de Empregos MAP para receber sua matrícula e liberar as próximas etapas do Portal.</p>
-    <a class="bt" href="https://docs.google.com/forms/d/e/1FAIpQLSfTyT9eXtNHz5bVeKFuCMDk-JovnyIh3m07n0lTojaTXSEZsw/viewform?entry.45049656=Diagn%C3%B3stico+Inicial" target="_blank" rel="noopener">Clique para enviar</a>
-  </div>
-</section>
-
-<section class="faixa" id="preparacao">
-  <div class="caixa">
-    <h2><span class="n">3</span>Preparação Profissional Gratuita</h2>
-    <p>Antes de começar a procurar vagas, prepare-se como um candidato profissional. São três módulos gratuitos para fortalecer seu currículo, melhorar seu desempenho em entrevistas e construir uma imagem profissional mais segura. Faça no seu ritmo — recomendamos seguir a ordem abaixo.</p>
-  </div>
-  <div class="grade">
-    <div class="card" data-trilha="avalia"><span class="tag">Trilha 1</span><h3>Avalia Bulletproof</h3><p>Currículos mais fortes para novas conquistas: monte seu currículo do zero, corrija o atual, use o modelo oficial do BE MAP e confira o Checklist Bulletproof.</p><span class="ir">Abre em breve neste portal</span></div>
-    <div class="card" data-trilha="wings"><span class="tag">Trilha 2</span><h3>Prepara Wings</h3><p>Confiança hoje, novos voos amanhã. Quatro módulos: Entrevista Sem Medo, Comunicação que Convence, Dinâmicas e Perguntas Difíceis e Plano dos Próximos Voos.</p><span class="ir">Abre em breve neste portal</span></div>
-    <a class="card" href="https://claude.ai/public/artifacts/3485f803-d553-43d2-9970-e9281f1a29f2" target="_blank" rel="noopener"><span class="tag">Trilha 3</span><h3>Estilo &amp; Credibilidade</h3><p>Sua imagem também comunica. Faça gratuitamente o teste de imagem profissional e descubra como transmitir mais credibilidade.</p><span class="ir">Fazer o teste →</span></a>
-  </div>
-  <div class="passos">
-    <div><b>Antes de começar</b>Reserve cerca de 45 minutos sem interrupções.</div>
-    <div><b>Tenha à mão</b>Seu currículo aberto e papel ou bloco de notas.</div>
-    <div><b>Atividades</b>Envie tudo pelo Registro BE MAP, sempre na mesma pasta do seu Drive.</div>
-    <div><b>Avaliação</b>Feedback coletivo gratuito nos encontros da Consultoria BE MAP.</div>
-  </div>
-</section>
-
-<section class="escura" id="area">
-  <div class="caixa">
-    <h2><span class="n">4</span>Portal BE — Área Exclusiva</h2>
-    <p>Cadastre-se no MAP gratuitamente para ter acesso aos benefícios do Banco de Empregos e de todos os projetos do Movimento Army Power.</p>
-    <a class="bt cheio" href="https://forms.gle/yhXYK7Y8iW5Ho31SA" target="_blank" rel="noopener">Cadastre-se gratuitamente</a><br>
-    <a class="bt" href="https://forms.gle/fTNa45y7XRp3nShH6" target="_blank" rel="noopener">Quero ser empresa ou profissional parceiro</a>
-  </div>
-</section>
-
-<section class="faixa" id="comunidade">
-  <div class="caixa">
-    <h2>Dúvidas?</h2>
-    <p>Na Comunidade BE você tem acesso a grupos gratuitos, pode pedir ajuda à nossa equipe e entender todo o processo. Aqui no MAP você nunca está sozinha(o).</p>
-    <a class="bt" href="https://chat.whatsapp.com/IhAztxmmU9o4OI2PP9PNPs" target="_blank" rel="noopener">Entre aqui na Comunidade BE</a>
-  </div>
-</section>
-
-<footer>
-  <p>Desenvolvimento e tecnologia: Mary Nunes | CNPJ: 63.107.883/0001-53</p>
-  <p>© 2026. Todos os direitos reservados. @movimentoarmypower</p>
-</footer>
-</body>
-</html>
+:root{--r0:#2a0a4a;--r1:#3d0f6b;--r2:#6a1fb0;--mg:#d42a8b;--lj:#f7941d;--ou:#ffc23a;--bg:#f5f0fb;--ln:#e6dcf3;--tx:#2b1745;--mu:#6d5c85}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55}
+a{color:inherit;text-decoration:none}
+aside{position:fixed;inset:0 auto 0 0;width:250px;background:linear-gradient(180deg,var(--r1),var(--r0));color:#fff;display:flex;flex-direction:column;padding:22px 14px;overflow:auto;z-index:20}
+.logo{display:flex;align-items:center;gap:8px;padding:0 8px}.logo b{font-size:40px;font-weight:800;letter-spacing:-3px;background:linear-gradient(90deg,#b44cff,var(--mg),var(--lj));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo span{font-size:13px;font-weight:700;line-height:1.1}.logo i{font-style:normal;color:var(--ou)}
+.sub{font-weight:700;margin:6px 8px 16px}
+aside nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:600;margin:2px 0;opacity:.9}
+aside nav a:hover{background:rgba(255,255,255,.08)}aside nav a.on{background:linear-gradient(90deg,var(--r2),var(--mg));opacity:1}
+aside nav a.f{font-size:12.5px;padding:6px 12px 6px 34px}
+aside .ic{width:20px;text-align:center}
+.painel{margin:16px 6px;border:2px solid var(--ou);border-radius:12px;padding:10px;text-align:center;font-weight:700;color:#fff}
+.lema{font-size:12px;letter-spacing:.32em;line-height:1.7;padding:0 12px;margin-top:auto}
+.lema:after{content:"";display:block;height:5px;margin-top:8px;border-radius:3px;background:linear-gradient(90deg,var(--r2),var(--mg),var(--lj),var(--ou))}
+main{margin-left:250px;min-height:100vh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(90deg,var(--r0),var(--r1));color:#fff;padding:10px 26px;display:flex;align-items:center;gap:18px}
+.bc{font-size:12px;opacity:.85}.tit{font-size:21px;font-weight:800}
+header .sp{flex:1}.chip{border:2px solid var(--ou);border-radius:20px;padding:5px 14px;font-size:12.5px;font-weight:700}
+.menu{display:none;font-size:26px;background:none;border:0;color:#fff;cursor:pointer}
+#conteudo{padding:24px 26px 40px;flex:1;max-width:1250px;width:100%}
+.hero{border-radius:18px;padding:30px 34px;color:#fff;background:radial-gradient(circle at 85% 20%,rgba(247,148,29,.55),transparent 40%),linear-gradient(110deg,var(--r1),var(--r2) 55%,var(--mg));display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1.1}.hero h1 em{font-style:normal;color:var(--ou)}
+.hero .tg{font-size:17px;font-weight:600;margin:6px 0 10px}.hero p{font-size:14.5px;opacity:.95}
+.hero ul{list-style:none;background:rgba(0,0,0,.22);border-radius:14px;padding:14px 16px;font-size:13.5px}.hero li{padding:4px 0}.hero li:before{content:"✓ ";color:var(--ou);font-weight:800}
+.box{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:22px;margin-top:20px;box-shadow:0 2px 10px rgba(80,30,130,.05)}
+h2{font-size:20px;font-weight:800;color:var(--r1);display:flex;align-items:center;gap:10px}h2 .ib{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--r2);color:#fff;font-size:18px}
+.box>p,.mu{color:var(--mu);font-size:14px;margin-top:6px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:16px}
+.card{border:1px solid var(--ln);border-radius:14px;padding:18px;background:#fff;display:flex;flex-direction:column;transition:.2s}
+a.card:hover{border-color:var(--r2);transform:translateY(-3px);box-shadow:0 6px 18px rgba(106,31,176,.12)}
+.card .tag{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mg);font-weight:700}.card h3{font-size:17px;margin:6px 0;color:var(--r1)}
+.card p{font-size:13.5px;color:var(--mu);flex:1}.card .ir{margin-top:12px;font-size:13px;font-weight:700;color:var(--r2)}
+.c1{background:#fff4fb}.c2{background:#f3f7ff}.c3{background:#f2fbf5}.c4{background:#fff8ef}
+.bt{display:inline-block;margin-top:16px;padding:11px 24px;border-radius:24px;font-weight:700;font-size:14px;background:linear-gradient(90deg,var(--r2),var(--mg));color:#fff;border:0;cursor:pointer}
+.bt.cl{background:#fff;color:var(--r2);border:2px solid var(--r2)}.bt+.bt{margin-left:8px}
+.etapas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.etapas span{padding:8px 14px;border-radius:20px;background:var(--bg);border:1px solid var(--ln);font-size:13px;font-weight:600}
+.etapas span b{color:var(--mg);margin-right:6px}
+details{border:1px solid var(--ln);border-radius:12px;padding:12px 16px;margin-top:10px;background:#fff}summary{font-weight:700;cursor:pointer;color:var(--r1)}details p{margin-top:8px;font-size:14px;color:var(--mu)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px;background:#efe6fa;color:var(--r2);margin-top:10px}
+footer{padding:20px 26px;text-align:center;font-size:12.5px;color:var(--mu);border-top:1px solid var(--ln)}
+@media(max-width:900px){aside{transform:translateX(-100%);transition:.25s}aside.ab{transform:none}main{margin-left:0}.menu{display:block}.hero{grid-template-columns:1fr}header .chip{display:none}}
+</style></head><body>
+<aside id="lat">
+ <a class="logo" href="#inicio"><b>be</b><span>banco de<br>empregos<br><i>MAP</i></span></a>
+ <div class="sub">Portal do Candidato</div>
+ <nav id="nav"></nav>
+ <a class="painel" href="#jornada">★ Minha Jornada</a>
+ <div class="lema">TRABALHO<br>RENDA<br>AUTONOMIA<br>INCLUSÃO<br>FUTURO</div>
+</aside>
+<main>
+ <header><button class="menu" onclick="lat.classList.toggle('ab')">☰</button><div><div class="bc" id="bc"></div><div class="tit" id="tit"></div></div><div class="sp"></div><a class="chip" href="#area">Cadastre-se no MAP</a></header>
+ <div id="conteudo"></div>
+ <footer>Desenvolvimento e tecnologia: Mary Nunes | CNPJ: 63.107.883/0001-53<br>© 2026. Todos os direitos reservados. @movimentoarmypower</footer>
+</main>
+<script>
+const L={diag:'https://claude.ai/public/artifacts/5b94ecda-0c3f-4831-98e5-7df3e05d41b5',reg:'https://docs.google.com/forms/d/e/1FAIpQLSfTyT9eXtNHz5bVeKFuCMDk-JovnyIh3m07n0lTojaTXSEZsw/viewform?entry.45049656=Diagn%C3%B3stico+Inicial',cv:'https://claude.ai/public/artifacts/394aac54-27d1-4c7a-95e8-0818a443100e',modelo:'https://drive.google.com/file/d/1TtDXpu3OTYuMcfnFCwLBdjG4xUD8AKOp/view',estilo:'https://claude.ai/public/artifacts/3485f803-d553-43d2-9970-e9281f1a29f2',zap:'https://chat.whatsapp.com/IhAztxmmU9o4OI2PP9PNPs',membro:'https://forms.gle/yhXYK7Y8iW5Ho31SA',parc:'https://forms.gle/fTNa45y7XRp3nShH6'};
+const ext=(u,t,c='bt')=>`<a class="${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const M=[['inicio','⌂','Início'],['comece','➜','Comece Agora'],['preparacao','❖','Trilhas de Preparação'],['f1','','Fase 1 – Avalia Bulletproof',1],['f2','','Fase 2 – Prepara Wings',1],['f3','','Fase 3 – Estilo & Credibilidade',1],['vagas','✦','Pesquisa e Oportunidades'],['caminho','➹','Encontre seu Caminho'],['jornada','◎','Minha Jornada'],['comunidade','☺','Comunidade'],['duvidas','?','Central de Dúvidas'],['area','★','Área Exclusiva']];
+const hero=(t,em,tg,p,li)=>`<div class="hero"><div><h1>${t} <em>${em}</em></h1><div class="tg">${tg}</div><p>${p}</p></div><ul>${li.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`;
+const card=(h,tag,t,p,ir,cl='')=>`<a class="card ${cl}" href="${h}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''}><span class="tag">${tag}</span><h3>${t}</h3><p>${p}</p><span class="ir">${ir} →</span></a>`;
+const breve=(tag,t,p,cl='')=>`<div class="card ${cl}"><span class="tag">${tag}</span><h3>${t}</h3><p>${p}</p><span class="badge">Em breve neste portal</span></div>`;
+const P={
+inicio:['Início',()=>hero('Portal Banco de Empregos','MAP','Conectando pessoas a novas oportunidades.','Construindo futuros com mais possibilidades. Aqui você se orienta, se prepara, encontra oportunidades e registra suas conquistas.',['Orientação','Preparação','Oportunidades','Conquistas'])+
+`<div class="box"><h2><span class="ib">➜</span>Continue sua jornada</h2><p>Comece pelo Diagnóstico Inicial: em poucos minutos você descobre qual é o caminho mais indicado dentro do Banco de Empregos MAP.</p><a class="bt" href="#comece">Fazer meu diagnóstico</a></div>
+<div class="box"><h2><span class="ib">⚡</span>Acessos rápidos</h2><div class="grade">${card('#preparacao','Preparação','Trilhas de Preparação','Currículo, entrevistas e imagem profissional em três fases.','Acessar','c1')}${card('#vagas','Oportunidades','Pesquisa e Oportunidades','Guia de vagas, encaminhamentos e oficinas.','Acessar','c2')}${card('#caminho','Meu Caminho','Encontre seu Caminho','As quatro frentes do Banco de Empregos MAP.','Acessar','c3')}${card('#jornada','Jornada','Minha Jornada','Etapas da sua jornada profissional e Passaporte MAP.','Acessar','c4')}</div></div>`],
+comece:['Comece Agora',()=>hero('Comece','por aqui','Diagnóstico Inicial','Faça primeiro o seu diagnóstico profissional. Em poucos minutos você descobrirá qual é o caminho mais indicado dentro do Banco de Empregos MAP.',['Faça o diagnóstico','Envie o resultado','Receba sua matrícula BE','Libere as próximas etapas'])+
+`<div class="box"><h2><span class="ib">1</span>Faça seu diagnóstico</h2><p>Responda com sinceridade — o resultado indica a frente e a trilha mais adequadas para você.</p>${ext(L.diag,'Fazer meu diagnóstico')}</div>
+<div class="box"><h2><span class="ib">2</span>Envie seu diagnóstico</h2><p>Já terminou? Envie o resultado para o Banco de Empregos MAP para receber sua matrícula e liberar as próximas etapas do Portal.</p>${ext(L.reg,'Enviar meu diagnóstico')}</div>`],
+preparacao:['Trilhas de Preparação',()=>hero('Preparação','Profissional','Gratuita e no seu ritmo.','Antes de começar a procurar vagas, prepare-se como um candidato profissional. Três fases para fortalecer seu currículo, melhorar seu desempenho em entrevistas e construir uma imagem profissional mais segura.',['Reserve cerca de 45 minutos','Tenha seu currículo aberto','Tenha papel ou bloco de notas','Siga as fases na sequência'])+
+`<div class="box"><h2><span class="ib">❖</span>As três fases</h2><div class="grade">${card('#f1','Fase 1 · Currículo','Avalia Bulletproof','Materiais de apoio, modelo oficial, checklist e solicitação de análise individual.','Acessar','c1')}${card('#f2','Fase 2 · Entrevista','Prepara Wings','Preparação para entrevistas, perguntas frequentes, orientações e simulação.','Acessar','c2')}${card('#f3','Fase 3 · Imagem','Estilo & Credibilidade','Imagem, postura e comunicação profissional.','Acessar','c3')}</div></div>`],
+f1:['Fase 1 – Avalia Bulletproof',()=>hero('Avalia','Bulletproof','Currículos mais fortes para novas conquistas.','Seu currículo é o primeiro passo para conquistar oportunidades. Aprenda a montar um currículo do zero, corrigir um currículo antigo e utilizar o modelo oficial do Banco de Empregos MAP.',['Modelo oficial do BE MAP','Checklist Bulletproof','Autoanálise de currículo','Análise individual da equipe'])+
+`<div class="box"><h2><span class="ib">✎</span>Modelo oficial do BE MAP</h2><p>Baixe o currículo usado no Banco de Empregos MAP e monte o seu seguindo o padrão recomendado pela equipe. Caso o acesso esteja bloqueado, solicite autorização pela Comunidade BE.</p>${ext(L.modelo,'Baixar modelo oficial')}</div>
+<div class="box"><h2><span class="ib">✓</span>Checklist Bulletproof</h2><p>Confira antes de enviar seu currículo:</p><div class="etapas">${['Apenas uma página, quando possível','Telefone e e-mail atualizados','Sem erros de português','Objetivo profissional claro','Experiências em ordem cronológica','Cursos, projetos e voluntariado quando não há experiência','Currículo salvo em PDF'].map(x=>'<span><b>✓</b>'+x+'</span>').join('')}</div></div>
+<div class="box"><h2><span class="ib">🔍</span>Autoanálise de currículo</h2><p>Analise seu currículo como se você fosse um recrutador.</p>${ext(L.cv,'Fazer autoanálise')}${ext(L.reg,'Enviar currículo para análise','bt cl')}</div>`],
+f2:['Fase 2 – Prepara Wings',()=>hero('Prepara','Wings','Confiança hoje. Novos voos amanhã.','O currículo abre portas. A entrevista faz você entrar. A trilha mostra o que recrutadores observam antes, durante e depois de um processo seletivo.',['Aulas em vídeo','Materiais de apoio','Treinos práticos','Avaliação em grupo ou individual'])+
+`<div class="box"><h2><span class="ib">✈</span>Os quatro módulos</h2><div class="grade">${breve('Módulo 1','Entrevista Sem Medo','Como funciona uma entrevista, o que recrutadores observam e como chegar preparado.','c1')}${breve('Módulo 2','Comunicação que Convence','Responder com clareza, segurança e estratégia para transmitir confiança.','c2')}${breve('Módulo 3','Dinâmicas e Perguntas Difíceis','Perguntas difíceis, dinâmicas de grupo e situações que eliminam candidatos.','c3')}${breve('Módulo 4','Plano dos Próximos Voos','Acompanhar processos, organizar candidaturas e planejar os próximos passos.','c4')}</div><p class="mu" style="margin-top:14px">As atividades são enviadas pelo Registro BE MAP, sempre usando a mesma pasta do seu Google Drive.</p>${ext(L.reg,'Enviar atividade')}</div>`],
+f3:['Fase 3 – Estilo & Credibilidade',()=>hero('Estilo &','Credibilidade','Sua imagem também comunica competência.','Aprenda a alinhar o seu estilo pessoal ao ambiente profissional, fortalecendo sua presença, confiança e credibilidade em diferentes situações da sua carreira.',['Estilo profissional','Apresentação adequada','Postura e comunicação','Credibilidade na prática'])+
+`<div class="box"><h2><span class="ib">👔</span>Meu Estilo Profissional</h2><p>Receba orientações personalizadas de como se vestir e se apresentar conforme a ocasião, o ambiente da empresa e o seu estilo — sem perder a sua identidade.</p>${ext(L.estilo,'Montar meu visual')}</div>
+<div class="box"><h2><span class="ib">✦</span>Explore também</h2><div class="grade">${breve('Guarda-roupa','Guarda-roupa Inteligente','Combinações versáteis com as peças que você já tem.','c1')}${breve('Online','Imagem Profissional Online','Enquadramento, iluminação, vestimenta e apresentação em videoconferências.','c2')}${breve('Ocasiões','Preparação para Ocasiões','Entrevistas, reuniões, eventos e representação da empresa.','c3')}</div></div>`],
+vagas:['Pesquisa e Oportunidades',()=>hero('Pesquisa e','Oportunidades','Onde você procura vagas faz toda a diferença.','Buscar emprego não é apenas enviar currículos. É saber onde procurar, como usar filtros, identificar vagas confiáveis e aumentar suas chances de ser chamado para entrevistas.',['Guia de Vagas BE Academy','Encaminhamento para vagas','Oficinas MAP'])+
+`<div class="box"><div class="grade">${breve('Autoatendimento','Guia de Vagas / BE Academy','Conteúdos, tutoriais, orientações e links úteis para pesquisar com mais inteligência.','c1')}${breve('Vagas','Encaminha Run','Área de oportunidades e encaminhamento para vagas reais e válidas.','c2')}${breve('Capacitação','Oficinas MAP','Oficinas, capacitações, datas, modalidades e instruções de participação.','c3')}</div></div>`],
+caminho:['Encontre seu Caminho',()=>hero('Encontre seu','Caminho','Quatro frentes, um objetivo: trabalho e renda.','O Diagnóstico Inicial indica a frente mais adequada para o seu momento profissional.',['MAP Autonomia','MAP Primeiro Passo','MAP Recoloca','MAP Renda'])+
+`<div class="box"><div class="grade">${breve('Frente','MAP Autonomia','Autonomia econômica feminina, primeiro emprego, recolocação e recomeço.','c1')}${breve('Frente','MAP Primeiro Passo','Jovem aprendiz, estágio e primeiro emprego.','c2')}${breve('Frente','MAP Recoloca','Recolocação profissional e transição de carreira.','c3')}${breve('Frente','MAP Renda','Oportunidades de renda para autônomos, freelancers e prestadores de serviço.','c4')}</div><a class="bt" href="#comece">Descobrir minha frente</a></div>`],
+jornada:['Minha Jornada',()=>hero('Minha','Jornada','Cada etapa é uma conquista.','Acompanhe as etapas da sua jornada profissional, seu histórico de atividades e o seu Passaporte MAP, com selos, nível e benefícios.',['Matrícula BE','Etapas da jornada','Histórico de atividades','Passaporte MAP'])+
+`<div class="box"><h2><span class="ib">◎</span>Etapas da jornada</h2><div class="etapas">${['Diagnóstico Inicial','Currículo Enviado','Currículo Validado','Simulação de Entrevista','Encaminhamento para Vaga','Entrevista Realizada','Contratação','Permanência e Crescimento'].map((x,i)=>'<span><b>'+(i+1)+'</b>'+x+'</span>').join('')}</div><span class="badge">Acompanhamento individual em breve neste portal</span></div>`],
+comunidade:['Comunidade',()=>`<div class="box"><h2><span class="ib">☺</span>Comunidade BE</h2><p>Na Comunidade BE você tem acesso a grupos gratuitos, pode pedir ajuda à nossa equipe e entender todo o processo. Aqui no MAP, seja qual for o projeto, você nunca está sozinha(o).</p>${ext(L.zap,'Entrar na Comunidade BE')}</div>`],
+duvidas:['Central de Dúvidas',()=>`<div class="box"><h2><span class="ib">?</span>Perguntas frequentes</h2>${[['Como funciona o Banco de Empregos MAP?','Você faz o Diagnóstico Inicial, recebe sua matrícula BE, segue as trilhas de preparação gratuitas e passa a ter acesso às oportunidades e encaminhamentos do Banco de Empregos MAP.'],['Como faço o diagnóstico?','Acesse Comece Agora, faça o diagnóstico e depois envie o resultado pelo formulário indicado na mesma página.'],['Como acesso os materiais e peço análise?','Os materiais ficam em cada fase das Trilhas de Preparação. Para solicitar análise, envie sua atividade pelo Registro BE MAP.'],['Como funcionam as quatro frentes?','MAP Autonomia, MAP Primeiro Passo, MAP Recoloca e MAP Renda atendem momentos profissionais diferentes. O diagnóstico indica a mais adequada para você.'],['Ainda tenho dúvidas. Como falo com a equipe?','Entre na Comunidade BE pelo WhatsApp — nossa equipe acompanha e responde por lá.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}${ext(L.zap,'Falar com a equipe')}</div>`],
+area:['Área Exclusiva',()=>`<div class="box"><h2><span class="ib">★</span>Portal BE — Área Exclusiva</h2><p>Cadastre-se no MAP gratuitamente para ter acesso aos benefícios do Banco de Empregos e de todos os projetos do Movimento Army Power.</p>${ext(L.membro,'Cadastrar-me gratuitamente')}${ext(L.parc,'Quero ser empresa ou profissional parceiro','bt cl')}</div>`]};
+function ir(){const k=(location.hash.slice(1)||'inicio');const p=P[k]||P.inicio;const key=P[k]?k:'inicio';
+nav.innerHTML=M.map(([h,i,t,f])=>`<a href="#${h}" class="${f?'f':''} ${h==key?'on':''}"><span class="ic">${f?'○':i}</span>${t}</a>`).join('');
+const pai=['f1','f2','f3'].includes(key)?'Trilhas de Preparação › ':'';bc.textContent='Início › '+pai+p[0];tit.textContent=p[0];conteudo.innerHTML=p[1]();lat.classList.remove('ab');scrollTo(0,0)}
+addEventListener('hashchange',ir);ir();
+</script></body></html>
