@@ -146,15 +146,15 @@ function telaSemMatricula(nomePortal, email) {
     '<p style="margin:0 0 16px;line-height:1.5;color:#6d5c85;font-size:14px">Já é membro com outro e-mail? Saia e entre com o e-mail do seu cadastro.</p>' +
     '<div style="display:flex;flex-wrap:wrap;gap:10px"><a href="' + PORTA_CADASTRO + '" target="_blank" rel="noopener" style="background:linear-gradient(90deg,#6a1fb0,#d42a8b);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:24px">Fazer meu cadastro gratuito</a>' +
     '<button type="button" id="semMatSair" style="background:#fff;color:#6a1fb0;border:2px solid #6a1fb0;font:inherit;font-weight:700;padding:10px 20px;border-radius:24px;cursor:pointer">Sair e entrar com outro e-mail</button></div></div>';
-  document.getElementById('semMatSair').onclick = async function () { try { await sb.auth.signOut(); } catch (e) {} location.hash = ''; location.reload(); };
+  document.getElementById('semMatSair').onclick = function () { MAPC.trocar(); };
 }
 async function carregarEu(){const {data}=await sb.auth.getUser();EU=data&&data.user;if(EU){try{await N().rpc('vincular_minha_conta',{})}catch(e){}const r=await N().rpc('be_meu_nivel');NIV=r.data||0;if(NIV<1){const m=await conferirMembroMAP();if(!m.membro){telaSemMatricula('Banco de Empregos MAP',EU.email);return}}}desenharEnt();await carregarItens();ir()}
 async function carregarItens(){if(!sb)return;const {data}=await N().from('be_itens').select('*').order('ordem').order('criado_em');ITENS=data||[]}
-function desenharEnt(aviso){ent.innerHTML=EU?`<b>${esc(EU.email)}</b>${NIV>=3?'Gestão do portal':NIV>=2?'Equipe (edição)':NIV>=1?'Equipe (consulta)':'Candidato(a)'} · <button onclick="sair()">Sair</button>`:(aviso?esc(aviso):`<button onclick="abrirEntrar()">Entrar (equipe e candidatos)</button>`)}
-async function sair(){await sb.auth.signOut();EU=null;NIV=0;desenharEnt();await carregarItens();ir()}
+function desenharEnt(aviso){ent.innerHTML=EU?`<b>${esc(EU.email)}</b>${NIV>=3?'Gestão do portal':NIV>=2?'Equipe (edição)':NIV>=1?'Equipe (consulta)':'Candidato(a)'} · <button onclick="MAPC.trocar()">Trocar de conta</button> · <button onclick="sair()">Sair</button>`:(aviso?esc(aviso):`<button onclick="abrirEntrar()">Entrar (equipe e candidatos)</button>`)}
+async function sair(){return MAPC.sair()}
 function modal(t,h){fechar();const m=document.createElement('div');m.className='modal';m.id='mdl';m.innerHTML=`<div><div class="mh">${esc(t)}<button onclick="fechar()">×</button></div>${h}</div>`;m.onclick=e=>{if(e.target===m)fechar()};document.body.appendChild(m)}
 function fechar(){const m=document.getElementById('mdl');m&&m.remove()}
-function abrirEntrar(){if(!sb)return alert('Aguarde um instante e tente de novo.');modal('Entrar no Portal BE MAP',`<div class="mc"><div id="pE"><p class="mu">Informe seu e-mail. Enviaremos um código de acesso.</p><div class="fm"><input id="em" type="email" placeholder="seu@email.com"><button class="bt" id="bC" onclick="envCod()">Receber código</button></div></div><div id="pC" style="display:none"><p class="mu">Digite o código que chegou no seu e-mail (confira o spam).</p><div class="fm"><input id="cod" inputmode="numeric" placeholder="Código"><button class="bt" onclick="confCod()">Entrar</button><button class="lk" style="color:var(--r2)" onclick="pC.style.display='none';pE.style.display=''">Trocar e-mail</button></div></div><div class="msg" id="mE"></div></div>`)}
+function abrirEntrar(){if(!sb)return alert('Aguarde um instante e tente de novo.');modal('Entrar no Portal BE MAP',`<div class="mc"><div id="mapcLista"></div><div id="pE"><p class="mu">Informe seu e-mail. Enviaremos um código de acesso.</p><div class="fm"><input id="em" type="email" placeholder="seu@email.com"><button class="bt" id="bC" onclick="envCod()">Receber código</button></div></div><div id="pC" style="display:none"><p class="mu">Digite o código que chegou no seu e-mail (confira o spam).</p><div class="fm"><input id="cod" inputmode="numeric" placeholder="Código"><button class="bt" onclick="confCod()">Entrar</button><button class="lk" style="color:var(--r2)" onclick="pC.style.display='none';pE.style.display=''">Trocar e-mail</button></div></div><div class="msg" id="mE"></div></div>`);if(typeof MAPC!=='undefined')MAPC.pintar('mapcLista')}
 const mE_=(t,c='')=>{const m=document.getElementById('mE');if(m){m.className='msg '+c;m.textContent=t}};
 async function envCod(){const e=em.value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return mE_('Informe um e-mail válido.','erro');bC.disabled=true;mE_('Enviando…');const {error}=await sb.auth.signInWithOtp({email:e,options:{shouldCreateUser:true}});bC.disabled=false;if(error)return mE_('Não foi possível enviar agora. Aguarde um minuto e tente de novo.','erro');pE.style.display='none';pC.style.display='';mE_('Código enviado para '+e+'.','ok')}
 async function confCod(){const t=cod.value.replace(/\D/g,'');if(t.length<6)return mE_('Digite o código completo.','erro');const {error}=await sb.auth.verifyOtp({email:em.value.trim().toLowerCase(),token:t,type:'email'});if(error)return mE_('Código inválido ou vencido. Peça um novo.','erro');fechar();await carregarEu()}
@@ -206,4 +206,59 @@ function ir(){const k=(location.hash.slice(1)||'inicio');if(k==='gestao'){nav.in
 nav.innerHTML=M.map(([h,i,t,f])=>`<a href="#${h}" class="${f?'f':''} ${h==key?'on':''}"><span class="ic">${f?'○':i}</span>${t}</a>`).join('');
 const pai=['f1','f2','f3'].includes(key)?'Trilhas de Preparação › ':'';bc.textContent='Início › '+pai+p[0];tit.textContent=p[0];conteudo.innerHTML=p[1]()+blocoItens(key)+(key==='f2'?['f2m1','f2m2','f2m3','f2m4'].map(blocoItens).join(''):'');lat.classList.remove('ab');scrollTo(0,0)}
 addEventListener('hashchange',ir);ir();iniciarSb();
-</script></body></html>
+</script><script>
+/* ---------- Contas salvas neste aparelho (todos os portais MAP) ---------- */
+const MAPC = (function () {
+  const K = 'map_contas_v1';
+  const ler = () => { try { return JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { return {}; } };
+  const gravar = o => { try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {} };
+  const cli = () => { try { return sb; } catch (e) { return null; } };
+  const tx = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  function guardar(s, nome) {
+    if (!s || !s.user || !s.user.email || !s.refresh_token) return;
+    const o = ler(), e = s.user.email.toLowerCase(), a = o[e] || {};
+    o[e] = { email: e, nome: nome || a.nome || '', at: s.access_token, rt: s.refresh_token, quando: Date.now() };
+    gravar(o);
+  }
+  function esquecer(email) { const o = ler(); delete o[String(email || '').toLowerCase()]; gravar(o); }
+  let ligado = false;
+  const t = setInterval(function () {
+    const c = cli(); if (!c || !c.auth || ligado) return;
+    ligado = true; clearInterval(t);
+    c.auth.onAuthStateChange(function (ev, s) { if (s && ev !== 'SIGNED_OUT') guardar(s); });
+  }, 300);
+  async function atual() { const c = cli(); if (!c) return null; try { return (await c.auth.getSession()).data.session; } catch (e) { return null; } }
+  async function nome(n) { const s = await atual(); if (s) guardar(s, n); }
+  async function entrarCom(email) {
+    const c = cli(), d = ler()[email]; if (!c || !d) return;
+    const s0 = await atual(); if (s0) guardar(s0);
+    try { await c.auth.signOut({ scope: 'local' }); } catch (e) {}
+    const r = await c.auth.setSession({ access_token: d.at, refresh_token: d.rt });
+    if (r.error || !r.data || !r.data.session) { esquecer(email); alert('Esta conta precisa entrar de novo: digite o e-mail e receba um novo código.'); location.reload(); return; }
+    guardar(r.data.session, d.nome); location.hash = ''; location.reload();
+  }
+  async function trocar() {
+    const c = cli(), s = await atual(); if (s) guardar(s);
+    try { await c.auth.signOut({ scope: 'local' }); } catch (e) {}
+    location.hash = ''; location.reload();
+  }
+  async function sair() {
+    const c = cli(), s = await atual(); if (s && s.user) esquecer(s.user.email);
+    try { await c.auth.signOut({ scope: 'local' }); } catch (e) {}
+    location.hash = ''; location.reload();
+  }
+  function pintar(id) {
+    const el = document.getElementById(id); if (!el) return;
+    const l = Object.values(ler()).sort((a, b) => b.quando - a.quando);
+    el.innerHTML = !l.length ? '' : '<div class="mapc"><div class="mapc-t">Contas salvas neste aparelho</div>' +
+      l.map(c => '<div class="mapc-l"><button type="button" class="mapc-b" onclick="MAPC.entrarCom(\'' + tx(c.email) + '\')"><span class="mapc-av">' + tx((c.nome || c.email)[0].toUpperCase()) + '</span><span class="mapc-n"><b>' + tx(c.nome || c.email.split('@')[0]) + '</b><small>' + tx(c.email) + '</small></span><span class="mapc-ir">Entrar ›</span></button>' +
+        '<button type="button" class="mapc-x" title="Remover deste aparelho" onclick="MAPC.esquecer(\'' + tx(c.email) + '\');MAPC.pintar(\'' + id + '\')">×</button></div>').join('') +
+      '<div class="mapc-t" style="margin-top:12px">Ou entre com outro e-mail</div></div>';
+  }
+  const css = document.createElement('style');
+  css.textContent = '.mapc{margin:6px 0 10px;text-align:left}.mapc-t{font-size:12px;font-weight:700;color:#5A189A;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}.mapc-l{display:flex;gap:6px;align-items:center;margin-bottom:6px}.mapc-b{flex:1;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #e3d5f5;border-radius:14px;background:#faf6ff;cursor:pointer;font:inherit;text-align:left}.mapc-b:hover{border-color:#7B2CBF;background:#f3eaff}.mapc-av{width:34px;height:34px;border-radius:50%;background:#FF7900;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.mapc-n{flex:1;min-width:0}.mapc-n b{display:block;color:#3C096C;font-size:14px}.mapc-n small{display:block;color:#6b5a80;font-size:12px;overflow:hidden;text-overflow:ellipsis}.mapc-ir{color:#FF6000;font-weight:700;font-size:13px}.mapc-x{border:0;background:none;color:#9a8aad;font-size:20px;cursor:pointer;padding:4px 8px}';
+  document.head.appendChild(css);
+  return { guardar, esquecer, nome, entrarCom, trocar, sair, pintar, ler };
+})();
+</script>
+</body></html>
